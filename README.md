@@ -2,7 +2,22 @@
 
 A local-first ledger that hangs screenshots and clipboard items on a line, proves where each came from, and links them to notes/tasks with one-click export.
 
+![ScreenshotLedger desktop](docs/screenshots/desktop.png)
+
 No network dependency, no required paid services. All data stays on your machine.
+
+## Why ScreenshotLedger over tendedero
+
+| | tendedero | ScreenshotLedger |
+|---|---|---|
+| Provenance | — | Source app/URL/title, timestamp, capture method, SHA-256 hash, tags |
+| Task/note linkage | — | Bidirectional links to local notes and tasks |
+| Integrity check | — | `verify` recomputes hashes; reports tampered/missing entries |
+| Export | — | JSON, Markdown, CSV, task-ready checklist |
+| Surfaces | — | Web UI, CLI, Manifest V3 extension from one shared core |
+| Storage | — | Pluggable: in-memory, localStorage, JSON file, chrome.storage.local |
+
+ScreenshotLedger is built for people who want a verifiable, linkable record of what they copied or captured — not just a pile of images.
 
 ## Features
 
@@ -15,7 +30,7 @@ No network dependency, no required paid services. All data stays on your machine
 - Integrity check for tampered or missing entries
 - Browser extension and CLI from one shared core
 
-## Install & build
+## Install & run
 
 ```sh
 npm install
@@ -23,7 +38,7 @@ npm run build   # tsc + web bundle + extension bundle
 npm test        # vitest
 ```
 
-## Web UI
+### Web UI
 
 ```sh
 npm run dev     # builds web bundle, serves web/ on http://localhost:8080
@@ -33,7 +48,9 @@ Or open `web/index.html` after `npm run build` (via any static server; `file://`
 
 Data location (web): `localStorage` keys prefixed `screenshotledger:` in the browser profile.
 
-## CLI
+![ScreenshotLedger mobile](docs/screenshots/mobile.png)
+
+### CLI
 
 ```sh
 npm run build
@@ -41,8 +58,6 @@ node dist/cli.js <command>
 ```
 
 Or install the bin: `npm link` → `screenshotledger`.
-
-Commands:
 
 ```sh
 screenshotledger add clipboard --content "text" [--title t] [--url u] [--app a] [--tags a,b]
@@ -57,7 +72,7 @@ screenshotledger verify
 
 Data location (CLI): `~/.screenshotledger/ledger.json` (override with `--db <path>` or `SCREENSHOTLEDGER_DB`).
 
-## Browser extension
+### Browser extension
 
 Load unpacked:
 
@@ -67,6 +82,13 @@ Load unpacked:
 4. **Load unpacked** → select the `extension/` folder
 
 The popup captures clipboard/screenshot entries, lists entries with provenance, and runs integrity verification. Data lives in `chrome.storage.local`.
+
+## Tests
+
+```sh
+npm test        # vitest, 52 tests
+npm run typecheck
+```
 
 ## Architecture
 
@@ -80,7 +102,7 @@ test/            vitest suite
 
 Core API (`src/core/index.ts`): `captureScreenshot`, `captureClipboard`, `importEntry`, `verifyIntegrity`, `linkEntryToTask`, `linkEntryToNote`, `queryLedger`, `exportLedger`, plus store adapters (`InMemoryLedgerStore`, `LocalStorageLedgerStore`, `FileLedgerStore`, `ChromeStorageLedgerStore`).
 
-## Plugin wrapping notes
+## Becoming a plugin
 
 The core is UI-free and browser-safe (no `node:` imports in `src/core` except `file-store.ts`, which is node-only and not re-exported from the core index). To wrap as a plugin:
 
