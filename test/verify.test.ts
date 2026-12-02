@@ -12,7 +12,7 @@ describe('verify', () => {
   });
 
   it('flags missing content', () => {
-    const e = { id: 'x', kind: 'text', content: '', provenance: { timestamp: new Date().toISOString(), captureMethod: 'import', hash: 'x', tags: [] }, createdAt: '', updatedAt: '' } as LedgerEntry;
+    const e = { id: 'x', kind: 'import', content: '', provenance: { timestamp: new Date().toISOString(), captureMethod: 'import', hash: 'x', tags: [] }, createdAt: '', updatedAt: '' } as LedgerEntry;
     const problems = verifyEntry(e).map(i => i.problem);
     expect(problems).toContain('missing-content');
   });

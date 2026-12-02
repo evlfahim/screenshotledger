@@ -55,6 +55,6 @@ export async function captureClipboard(store: LedgerStore, input: CaptureInput):
 }
 
 export async function importEntry(store: LedgerStore, content: string, input: Omit<CaptureInput, 'content'> = {}): Promise<LedgerEntry> {
-  const entry = makeEntry('text', 'import', content, { ...input, content });
+  const entry = makeEntry('import', 'import', content, { ...input, content });
   return store.addEntry(entry);
 }

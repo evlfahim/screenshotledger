@@ -26,7 +26,7 @@ describe('capture API', () => {
   it('imports an entry with import method', async () => {
     const store = new InMemoryLedgerStore();
     const e = await importEntry(store, 'imported text', { sourceTitle: 'Note' });
-    expect(e.kind).toBe('text');
+    expect(e.kind).toBe('import');
     expect(e.provenance.captureMethod).toBe('import');
     expect(e.provenance.sourceTitle).toBe('Note');
   });

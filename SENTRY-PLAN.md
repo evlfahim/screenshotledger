@@ -37,7 +37,7 @@ Keep src/core UI-free; expose add/list/link/export/verify as a typed API. Wrap a
 - [x] 11. Add Manifest V3 extension capture path using the shared core; run npm test and load extension
 - [x] 12. Verify offline behavior and local persistence; run npm test
 - [x] 13. Write README with run instructions, data location, and plugin wrapping notes; run npm test
-- [ ] 14. Align entry kind naming: store/filter/export consistently as 'import' (or 'text') across core, CLI, web UI, and README
+- [x] 14. Align entry kind naming: store/filter/export consistently as 'import' (or 'text') across core, CLI, web UI, and README
 - [ ] 15. Make CLI list reject unknown --kind values with a non-zero exit and usage hint
 - [ ] 16. Add explicit sort order (newest-first) and document/flag --limit semantics
 - [ ] 17. Quote/escape tags and links columns in CSV export (e.g., JSON-encode or use a delimiter-safe format)

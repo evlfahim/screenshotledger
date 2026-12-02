@@ -12,7 +12,7 @@ export interface Provenance {
 
 export interface LedgerEntry {
   id: string; // stable id
-  kind: 'screenshot' | 'clipboard' | 'text';
+  kind: 'screenshot' | 'clipboard' | 'import';
   content: string; // text content or data URI / path reference
   provenance: Provenance;
   createdAt: string;
