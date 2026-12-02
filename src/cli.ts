@@ -74,6 +74,13 @@ async function main() {
   }
 
   if (cmd === 'list') {
+    const VALID_KINDS = ['screenshot', 'clipboard', 'import'] as const;
+    if (values.kind !== undefined && !(VALID_KINDS as readonly string[]).includes(values.kind)) {
+      console.error(`Error: unknown --kind '${values.kind}'`);
+      console.error(`Usage: screenshotledger list [--query <q>] [--kind screenshot|clipboard|import] [--tag <t>] [--limit <n>]`);
+      process.exitCode = 1;
+      return;
+    }
     const entries = await store.listEntries({
       query: values.query,
       kind: values.kind as any,
