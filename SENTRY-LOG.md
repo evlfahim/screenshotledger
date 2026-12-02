@@ -1,0 +1,2 @@
+- 2026-12-02 23:24 Step 1 done: Scaffolded ScreenshotLedger: npm package (type: module), TypeScript (NodeNext, strict), vitest, src/core/index.ts with CORE_VERSION, smoke test passing, build emits dist/core. npm test and npm run build both verified.
+- 2026-12-02 23:30 Step 2 done: Core types defined in src/core/types.ts (entries, provenance, task links, export formats, query filters, integrity report); exported from core index; typecheck + 5 tests pass.
