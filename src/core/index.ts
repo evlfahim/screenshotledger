@@ -4,3 +4,4 @@ export * from './store.js';
 export * from './memory-store.js';
 export * from './capture.js';
 export * from './verify.js';
+export * from './linkage.js';

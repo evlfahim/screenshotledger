@@ -29,7 +29,7 @@ Keep src/core UI-free; expose add/list/link/export/verify as a typed API. Wrap a
 - [x] 3. Implement ledger store interface with in-memory adapter and unit tests; run npm test
 - [x] 4. Implement capture/import API for screenshots and clipboard text with timestamp, source, and hash; run npm test
 - [x] 5. Implement provenance and integrity verification; run npm test
-- [ ] 6. Implement task/note linkage with bidirectional indexes; run npm test
+- [x] 6. Implement task/note linkage with bidirectional indexes; run npm test
 - [ ] 7. Add timeline/search/filter core query API; run npm test
 - [ ] 8. Add export to JSON/Markdown/CSV with provenance and task links; run npm test
 - [ ] 9. Build plain web UI for timeline, search, links, and export button; run npm run build
