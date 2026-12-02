@@ -1,4 +1,4 @@
-import { randomUUID } from 'node:crypto';
+import { newId } from './crypto.js';
 import type { TaskLink, LinkType } from './types.js';
 import type { LedgerStore } from './store.js';
 
@@ -15,7 +15,7 @@ export async function linkEntry(store: LedgerStore, input: LinkInput): Promise<T
   const entry = await store.getEntry(input.entryId);
   if (!entry) throw new Error(`Entry not found: ${input.entryId}`);
   const link: TaskLink = {
-    id: input.id ?? randomUUID(),
+    id: input.id ?? newId(),
     entryId: input.entryId,
     targetId: input.targetId,
     targetType: input.targetType,

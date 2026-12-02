@@ -1,9 +1,9 @@
-import { createHash, randomUUID } from 'node:crypto';
+import { sha256Hex, newId } from './crypto.js';
 import type { LedgerEntry, Provenance, CaptureMethod } from './types.js';
 import type { LedgerStore } from './store.js';
 
 export function hashContent(content: string): string {
-  return createHash('sha256').update(content, 'utf8').digest('hex');
+  return sha256Hex(content);
 }
 
 export interface CaptureInput {
@@ -35,7 +35,7 @@ function makeEntry(kind: LedgerEntry['kind'], method: CaptureMethod, content: st
   const now = new Date().toISOString();
   const provenance = buildProvenance(method, content, input);
   return {
-    id: randomUUID(),
+    id: newId(),
     kind,
     content,
     provenance,

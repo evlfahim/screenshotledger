@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScreenshotLedger</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <h1>ScreenshotLedger</h1>
+  <p class="tagline">Local-first screenshot &amp; clipboard ledger</p>
+</header>
+<main>
+  <section class="panel" id="capture-panel">
+    <h2>Capture</h2>
+    <div class="row">
+      <input id="capture-content" type="text" placeholder="Paste or type content…" size="60">
+      <input id="capture-title" type="text" placeholder="Title (optional)" size="24">
+      <input id="capture-tags" type="text" placeholder="tags, comma, separated" size="24">
+    </div>
+    <div class="row">
+      <button id="btn-clipboard">Capture clipboard</button>
+      <button id="btn-screenshot">Capture as screenshot</button>
+      <button id="btn-import">Import as text</button>
+    </div>
+  </section>
+
+  <section class="panel" id="search-panel">
+    <h2>Search &amp; filter</h2>
+    <div class="row">
+      <input id="search-input" type="search" placeholder="Search content, title, URL, app…" size="50">
+      <select id="kind-filter">
+        <option value="">All kinds</option>
+        <option value="screenshot">screenshot</option>
+        <option value="clipboard">clipboard</option>
+        <option value="text">text</option>
+      </select>
+      <button id="btn-refresh">Refresh</button>
+    </div>
+  </section>
+
+  <section class="panel" id="timeline-panel">
+    <h2>Timeline <span id="entry-count" class="muted"></span></h2>
+    <div id="timeline" class="timeline"></div>
+  </section>
+
+  <section class="panel" id="export-panel">
+    <h2>Export</h2>
+    <div class="row">
+      <button data-format="json">JSON</button>
+      <button data-format="markdown">Markdown</button>
+      <button data-format="csv">CSV</button>
+      <button data-format="checklist">Checklist</button>
+      <button id="btn-verify">Verify integrity</button>
+    </div>
+    <pre id="export-output" class="export-output"></pre>
+  </section>
+</main>
+<script type="module" src="./bundle.js"></script>
+</body>
+</html>

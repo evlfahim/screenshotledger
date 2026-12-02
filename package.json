@@ -5,17 +5,22 @@
   "type": "module",
   "main": "dist/core/index.js",
   "types": "dist/core/index.d.ts",
-  "bin": { "screenshotledger": "dist/cli.js" },
+  "bin": {
+    "screenshotledger": "dist/cli.js"
+  },
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.json && node build-web.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "build:web": "node build-web.mjs",
+    "dev": "node build-web.mjs && python3 -m http.server 8080 --directory web"
   },
   "license": "MIT",
   "devDependencies": {
     "@types/node": "^24.0.0",
     "typescript": "^5.0.0",
-    "vitest": "^3.0.0"
+    "vitest": "^3.0.0",
+    "esbuild": "^0.28.2"
   }
 }
