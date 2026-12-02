@@ -48,3 +48,35 @@ describe('exportLedger', () => {
     expect(parsed.entries[0].links).toBeUndefined();
   });
 });
+
+describe('CSV tags/links escaping', () => {
+  function parseCsvLine(line: string): string[] {
+    const out: string[] = [];
+    let cur = ''; let inQ = false;
+    for (let i = 0; i < line.length; i++) {
+      const c = line[i];
+      if (inQ) {
+        if (c === '"' && line[i + 1] === '"') { cur += '"'; i++; }
+        else if (c === '"') inQ = false;
+        else cur += c;
+      } else if (c === '"') inQ = true;
+      else if (c === ',') { out.push(cur); cur = ''; }
+      else cur += c;
+    }
+    out.push(cur);
+    return out;
+  }
+
+  it('JSON-encodes tags and links columns', async () => {
+    const { store, a } = await seed();
+    await store.addLink({ entryId: a.id, targetType: 'task', targetId: 't 1', label: 'a b, c' });
+    const r = await exportLedger(store, { format: 'csv' });
+    const lines = r.content.split('\n');
+    const header = parseCsvLine(lines[0]);
+    const row = parseCsvLine(lines[1]);
+    const tags = JSON.parse(row[header.indexOf('tags')]);
+    const links = JSON.parse(row[header.indexOf('links')]);
+    expect(tags).toEqual(['web']);
+    expect(links).toContainEqual({ targetType: 'task', targetId: 't 1', label: 'a b, c' });
+  });
+});

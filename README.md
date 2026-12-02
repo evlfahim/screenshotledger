@@ -51,6 +51,7 @@ screenshotledger list [--query q] [--kind screenshot|clipboard|import] [--tag t]
 # list is newest-first by default; --limit shows the N newest matching entries (not the oldest)
 screenshotledger link <entryId> --task <id> | --note <id> [--label l]
 screenshotledger export [--format json|markdown|csv|checklist] [--out file]
+# CSV: the `tags` column is a JSON array string and the `links` column is a JSON array of {targetType,targetId,label} objects, so spaces/commas inside values are unambiguous.
 screenshotledger verify
 ```
 

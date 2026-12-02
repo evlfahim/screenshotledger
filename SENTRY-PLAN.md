@@ -40,4 +40,4 @@ Keep src/core UI-free; expose add/list/link/export/verify as a typed API. Wrap a
 - [x] 14. Align entry kind naming: store/filter/export consistently as 'import' (or 'text') across core, CLI, web UI, and README
 - [x] 15. Make CLI list reject unknown --kind values with a non-zero exit and usage hint
 - [x] 16. Add explicit sort order (newest-first) and document/flag --limit semantics
-- [ ] 17. Quote/escape tags and links columns in CSV export (e.g., JSON-encode or use a delimiter-safe format)
+- [x] 17. Quote/escape tags and links columns in CSV export (e.g., JSON-encode or use a delimiter-safe format)

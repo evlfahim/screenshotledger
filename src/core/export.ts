@@ -66,10 +66,10 @@ function toCsv(entries: LedgerEntry[], links: TaskLink[], includeProvenance: boo
     const row = [e.id, e.kind, e.content];
     if (includeProvenance) {
       const p = e.provenance;
-      row.push(p.sourceApp || '', p.sourceUrl || '', p.sourceTitle || '', p.timestamp, p.captureMethod, p.hash, p.tags.join(' '));
+      row.push(p.sourceApp || '', p.sourceUrl || '', p.sourceTitle || '', p.timestamp, p.captureMethod, p.hash, JSON.stringify(p.tags));
     }
     if (includeLinks) {
-      row.push(links.filter((l) => l.entryId === e.id).map((l) => `${l.targetType}:${l.targetId}`).join(' '));
+      row.push(JSON.stringify(links.filter((l) => l.entryId === e.id).map((l) => ({ targetType: l.targetType, targetId: l.targetId, label: l.label }))));
     }
     rows.push(row.map(csvEscape).join(','));
   }
