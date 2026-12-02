@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "ScreenshotLedger",
+  "version": "0.1.0",
+  "description": "Local-first ledger for screenshots and clipboard items with provenance and task linkage.",
+  "permissions": ["activeTab", "clipboardRead", "storage"],
+  "action": {
+    "default_title": "ScreenshotLedger",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "dist/background.js"
+  }
+}

@@ -30,3 +30,4 @@ __pycache__/
 !.env.example
 .DS_Store
 web/bundle.js
+extension/dist/

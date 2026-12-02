@@ -9,12 +9,13 @@
     "screenshotledger": "dist/cli.js"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json && node build-web.mjs",
+    "build": "tsc -p tsconfig.json && node build-web.mjs && node build-extension.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
     "build:web": "node build-web.mjs",
-    "dev": "node build-web.mjs && python3 -m http.server 8080 --directory web"
+    "dev": "node build-web.mjs && python3 -m http.server 8080 --directory web",
+    "build:extension": "node build-extension.mjs"
   },
   "license": "MIT",
   "devDependencies": {
