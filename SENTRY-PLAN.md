@@ -33,7 +33,7 @@ Keep src/core UI-free; expose add/list/link/export/verify as a typed API. Wrap a
 - [x] 7. Add timeline/search/filter core query API; run npm test
 - [x] 8. Add export to JSON/Markdown/CSV with provenance and task links; run npm test
 - [x] 9. Build plain web UI for timeline, search, links, and export button; run npm run build
-- [ ] 10. Add CLI commands add/list/link/export/verify; run node dist/cli.js list
+- [x] 10. Add CLI commands add/list/link/export/verify; run node dist/cli.js list
 - [ ] 11. Add Manifest V3 extension capture path using the shared core; run npm test and load extension
 - [ ] 12. Verify offline behavior and local persistence; run npm test
 - [ ] 13. Write README with run instructions, data location, and plugin wrapping notes; run npm test
