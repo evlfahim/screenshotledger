@@ -26,7 +26,7 @@ Keep src/core UI-free; expose add/list/link/export/verify as a typed API. Wrap a
 ## Steps
 - [x] 1. Scaffold project: npm init, add TypeScript, vitest, and a src/core folder; run npm test
 - [x] 2. Define core types for entries, provenance, task links, and export formats; run npm test
-- [ ] 3. Implement ledger store interface with in-memory adapter and unit tests; run npm test
+- [x] 3. Implement ledger store interface with in-memory adapter and unit tests; run npm test
 - [ ] 4. Implement capture/import API for screenshots and clipboard text with timestamp, source, and hash; run npm test
 - [ ] 5. Implement provenance and integrity verification; run npm test
 - [ ] 6. Implement task/note linkage with bidirectional indexes; run npm test
