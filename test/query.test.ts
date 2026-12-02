@@ -13,8 +13,12 @@ beforeEach(async () => {
 });
 
 describe('timeline', () => {
-  it('returns entries sorted by timestamp asc by default', async () => {
+  it('returns entries sorted by timestamp desc (newest-first) by default', async () => {
     const t = await timeline(store);
+    expect(t.map(e => e.content)).toEqual(['second note', 'data:image/png;base64,AAA', 'hello world']);
+  });
+  it('supports asc order', async () => {
+    const t = await timeline(store, { order: 'asc' });
     expect(t.map(e => e.content)).toEqual(['hello world', 'data:image/png;base64,AAA', 'second note']);
   });
   it('supports desc order and limit', async () => {

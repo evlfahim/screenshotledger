@@ -12,7 +12,7 @@ export interface TimelineOptions {
   order?: 'asc' | 'desc';
 }
 
-/** Timeline: entries sorted by timestamp (default asc), with optional filters. */
+/** Timeline: entries sorted by timestamp, newest-first by default (order: 'desc'), with optional filters. */
 export async function timeline(store: LedgerStore, opts: TimelineOptions = {}): Promise<LedgerEntry[]> {
   const filter: QueryFilter = {
     query: opts.query,
@@ -24,7 +24,7 @@ export async function timeline(store: LedgerStore, opts: TimelineOptions = {}): 
   };
   const entries = await store.listEntries(filter);
   const sorted = [...entries].sort((a, b) => a.provenance.timestamp.localeCompare(b.provenance.timestamp));
-  if (opts.order === 'desc') sorted.reverse();
+  if (opts.order !== 'asc') sorted.reverse();
   return opts.limit ? sorted.slice(0, opts.limit) : sorted;
 }
 
@@ -41,7 +41,7 @@ export async function search(store: LedgerStore, query: string, opts: Omit<Timel
     e.provenance.tags.some(t => t.toLowerCase().includes(q))
   );
   const sorted = [...hits].sort((a, b) => a.provenance.timestamp.localeCompare(b.provenance.timestamp));
-  if (opts.order === 'desc') sorted.reverse();
+  if (opts.order !== 'asc') sorted.reverse();
   return opts.limit ? sorted.slice(0, opts.limit) : sorted;
 }
 
@@ -68,5 +68,5 @@ export async function entriesForTarget(store: LedgerStore, targetId: string, tar
     const e = await store.getEntry(l.entryId);
     if (e) out.push(e);
   }
-  return out.sort((a, b) => a.provenance.timestamp.localeCompare(b.provenance.timestamp));
+  return out.sort((a, b) => b.provenance.timestamp.localeCompare(a.provenance.timestamp));
 }

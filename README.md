@@ -47,7 +47,8 @@ Commands:
 ```sh
 screenshotledger add clipboard --content "text" [--title t] [--url u] [--app a] [--tags a,b]
 screenshotledger add screenshot --content "text" [--title t] [--url u] [--app a] [--tags a,b]
-screenshotledger list [--query q] [--kind screenshot|clipboard|import] [--tag t] [--limit n]
+screenshotledger list [--query q] [--kind screenshot|clipboard|import] [--tag t] [--limit n] [--order asc|desc]
+# list is newest-first by default; --limit shows the N newest matching entries (not the oldest)
 screenshotledger link <entryId> --task <id> | --note <id> [--label l]
 screenshotledger export [--format json|markdown|csv|checklist] [--out file]
 screenshotledger verify

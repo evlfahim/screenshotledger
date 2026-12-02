@@ -4,7 +4,7 @@ import { homedir } from 'node:os';
 import { join } from 'node:path';
 import {
   captureScreenshot, captureClipboard, importEntry,
-  linkEntryToNote, linkEntryToTask, exportLedger, verifyIntegrity,
+  linkEntryToNote, linkEntryToTask, exportLedger, verifyIntegrity, timeline,
 } from './core/index.js';
 import { FileLedgerStore } from './core/file-store.js';
 
@@ -14,7 +14,8 @@ Usage: screenshotledger <command> [options]
 
 Commands:
   add <screenshot|clipboard|import> --content <text> [--title <t>] [--url <u>] [--app <a>] [--tags a,b]
-  list [--query <q>] [--kind <kind>] [--tag <t>] [--limit <n>]
+  list [--query <q>] [--kind <kind>] [--tag <t>] [--limit <n>] [--order asc|desc]
+  (newest-first by default; --limit shows the N newest matching entries)
   link <entryId> --task <id> | --note <id> [--label <l>]
   export [--format json|markdown|csv|checklist] [--out <file>]
   verify
@@ -50,6 +51,7 @@ async function main() {
       kind: { type: 'string' },
       tag: { type: 'string' },
       limit: { type: 'string' },
+      order: { type: 'string' },
       task: { type: 'string' },
       note: { type: 'string' },
       label: { type: 'string' },
@@ -77,17 +79,29 @@ async function main() {
     const VALID_KINDS = ['screenshot', 'clipboard', 'import'] as const;
     if (values.kind !== undefined && !(VALID_KINDS as readonly string[]).includes(values.kind)) {
       console.error(`Error: unknown --kind '${values.kind}'`);
-      console.error(`Usage: screenshotledger list [--query <q>] [--kind screenshot|clipboard|import] [--tag <t>] [--limit <n>]`);
+      console.error(`Usage: screenshotledger list [--query <q>] [--kind screenshot|clipboard|import] [--tag <t>] [--limit <n>] [--order asc|desc]`);
       process.exitCode = 1;
       return;
     }
-    const entries = await store.listEntries({
+    if (values.order !== undefined && values.order !== 'asc' && values.order !== 'desc') {
+      console.error(`Error: unknown --order '${values.order}'`);
+      console.error(`Usage: screenshotledger list [--query <q>] [--kind screenshot|clipboard|import] [--tag <t>] [--limit <n>] [--order asc|desc]`);
+      process.exitCode = 1;
+      return;
+    }
+    const limit = values.limit ? parseInt(values.limit, 10) : undefined;
+    if (values.limit !== undefined && (!Number.isFinite(limit) || limit! < 1)) {
+      console.error(`Error: --limit must be a positive integer`);
+      process.exitCode = 1;
+      return;
+    }
+    const shown = await timeline(store, {
       query: values.query,
       kind: values.kind as any,
       tags: values.tag ? [values.tag] : undefined,
+      order: (values.order as 'asc' | 'desc' | undefined) ?? 'desc',
+      limit,
     });
-    const limit = values.limit ? parseInt(values.limit, 10) : undefined;
-    const shown = limit ? entries.slice(-limit) : entries;
     for (const e of shown) {
       const p = e.provenance;
       console.log(`${p.timestamp}  ${e.kind.padEnd(10)} ${e.id}  ${p.sourceTitle ?? ''}  [${p.hash.slice(0, 12)}]`);
