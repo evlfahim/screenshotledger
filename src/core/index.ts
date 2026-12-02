@@ -6,3 +6,4 @@ export * from './capture.js';
 export * from './verify.js';
 export * from './linkage.js';
 export * from './query.js';
+export * from './export.js';
