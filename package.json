@@ -1,0 +1,21 @@
+{
+  "name": "screenshotledger",
+  "version": "0.1.0",
+  "description": "Local-first ledger that hangs screenshots and clipboard items on a line, proves provenance, and links to notes/tasks.",
+  "type": "module",
+  "main": "dist/core/index.js",
+  "types": "dist/core/index.d.ts",
+  "bin": { "screenshotledger": "dist/cli.js" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.0.0",
+    "vitest": "^3.0.0"
+  }
+}

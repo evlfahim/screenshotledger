@@ -24,7 +24,7 @@ TypeScript/Node core with vitest, plain web UI, IndexedDB/localStorage adapter, 
 Keep src/core UI-free; expose add/list/link/export/verify as a typed API. Wrap as a browser extension for capture and as a CLI/Obsidian-style plugin by importing the same core and storage adapter.
 
 ## Steps
-- [ ] 1. Scaffold project: npm init, add TypeScript, vitest, and a src/core folder; run npm test
+- [x] 1. Scaffold project: npm init, add TypeScript, vitest, and a src/core folder; run npm test
 - [ ] 2. Define core types for entries, provenance, task links, and export formats; run npm test
 - [ ] 3. Implement ledger store interface with in-memory adapter and unit tests; run npm test
 - [ ] 4. Implement capture/import API for screenshots and clipboard text with timestamp, source, and hash; run npm test
